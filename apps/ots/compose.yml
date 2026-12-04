@@ -42,7 +42,7 @@ services:
       start_period: 5s
 
   ots-app:
-    image: ghcr.io/luzifer/ots:v1.23.1@sha256:95a413077cada0276f26ca095598c67d18f71e8d1d6f1cab78af72ad559681ce
+    image: ghcr.io/luzifer/ots:v1.24.0@sha256:79511c6d3a9460bc61104ed3da5131862423cce25e4c19761bde49f148cb3fc1
     restart: unless-stopped
     mem_limit: 128m
     mem_reservation: 32m
