@@ -72,20 +72,6 @@
 	reverse_proxy ots-app:3000
 }
 
-{$CURRENCY_HUB_HOST} {
-	import /etc/caddy/local/currency-hub/*.caddy
-	encode zstd gzip
-	import common_headers
-	header Content-Security-Policy "default-src 'self'; connect-src 'self' https://api.frankfurter.dev; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
-	import spa_cache
-	root * /srv/web/currency-hub/current
-
-	handle {
-		try_files {path} /index.html
-		file_server
-	}
-}
-
 # Share HTTP-01 validation with host services using certbot webroot.
 :80 {
 	import /etc/caddy/local/http/*.caddy
@@ -95,7 +81,7 @@
 		file_server
 	}
 
-	@apps host {$VOICE_HUB_HOST} {$SOZVON_HUB_HOST} {$OTS_HOST} {$CURRENCY_HUB_HOST}
+	@apps host {$VOICE_HUB_HOST} {$SOZVON_HUB_HOST} {$OTS_HOST}
 	handle @apps {
 		redir https://{host}{uri} permanent
 	}
