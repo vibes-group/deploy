@@ -9,7 +9,7 @@ networks:
 
 services:
   ots-redis:
-    image: redis:8.10-alpine@sha256:47b08295737773de3b711fb86f13ae802f5074e96a9a2d29f5f80164ac08c046
+    image: redis:8.10-alpine@sha256:4183efcc0997779539f3dbb0e4fd9adc85599c12e3adeeca600a22d21f8d3d7a
     restart: unless-stopped
     command:
       - redis-server
