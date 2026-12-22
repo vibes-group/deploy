@@ -23,6 +23,9 @@ services:
       # HTTP/3.
       - "443:443/udp"
     environment:
+      # WebSocket over the page's HTTP/2 connection (RFC 8441), two round trips
+      # sooner. Off by default in Go.
+      GODEBUG: "http2xconnect=1"
       VOICE_HUB_HOST: "${VOICE_HUB_HOST:?VOICE_HUB_HOST is required}"
       SOZVON_HUB_HOST: "${SOZVON_HUB_HOST:?SOZVON_HUB_HOST is required}"
       OTS_HOST: "${OTS_HOST:?OTS_HOST is required}"
