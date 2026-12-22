@@ -49,6 +49,9 @@
 	import common_headers
 	header Permissions-Policy "microphone=(self), camera=(self), display-capture=(self), geolocation=()"
 	header Content-Security-Policy "default-src 'self'; connect-src 'self' wss://{$VOICE_HUB_HOST}; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+	# Browsers can't carry a WebSocket over HTTP/3 and open a second connection for it, so
+	# keep this site on HTTP/2: joins and room switches are frequent, page loads are not.
+	header Alt-Svc "clear"
 	import spa_cache
 	reverse_proxy voice-hub-app:8080
 }
