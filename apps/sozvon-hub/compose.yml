@@ -1,7 +1,6 @@
 name: sozvon-hub
 
-# Distinct UDP ports from voice-hub (3478/10101-10200/49160-49199) and
-# message-hub (3479/49200-49239) so all three coexist on one host.
+# Distinct UDP ports from voice-hub (3478/10101-10200/49160-49199) so both coexist on one host.
 networks:
   default:
     name: vibes_net
